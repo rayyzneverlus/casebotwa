@@ -1,0 +1,31 @@
+case 'brat': {
+  if (!text) return m.reply(`Contoh: ${prefix + command} halo bang`)
+  let url = `https://fareldeveloper-brat.hf.space/api?text=${encodeURIComponent(text)}`
+  await conn.sendMessage(m.chat, {
+    image: { url },
+    caption: '© Zelarixa Assistant 🍁'
+  }, { quoted: m })
+}
+break
+
+
+case 'ytmp4': {
+  if (!text) return m.reply(`Contoh: ${prefix + command} https://youtu.be/xxxx`)
+  let url = `https://ytdl-farel.up.railway.app/stream/mp4?url=${encodeURIComponent(text)}`
+  await conn.sendMessage(m.chat, {
+    video: { url },
+    caption: '© Zelarixa Assistant 🍁'
+  }, { quoted: m })
+}
+break
+
+case 'ytmp3': {
+  if (!text) return m.reply(`Contoh: ${prefix + command} https://youtu.be/xxxx`)
+  let url = `https://ytdl-farel.up.railway.app/stream/mp3?url=${encodeURIComponent(text)}`
+  await conn.sendMessage(m.chat, {
+    audio: { url },
+    mimetype: 'audio/mpeg',
+    ptt: false
+  }, { quoted: m })
+}
+break
